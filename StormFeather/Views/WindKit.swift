@@ -111,6 +111,7 @@ struct KitSettings:View {
     @AppStorage("militaryTime") private var military=false
     @AppStorage("welcomeComplete") private var welcomed=true
     @State private var replay=false
+    @State private var policy:PrivacyPolicyChoice?
     var body:some View {
         StationScroll {
             StationHeading(label:"Equipment / 04",title:"Field kit",subtitle:"Preferences and your local notebook.")
@@ -128,11 +129,19 @@ struct KitSettings:View {
             Divider().overlay(Dusk.teal.opacity(0.2))
             SignalText(text:"Local data")
             Text("\(store.outings.count) outings • \(store.notebook.sightings.count) sightings • \(store.catalog.count) checklist species").font(.subheadline)
-            Text("All records remain on this device. No GPS, accounts, tracking, or external services. Delete individual records from expedition details. A damaged notebook is kept and editing disabled.").font(.subheadline).foregroundStyle(Dusk.secondary)
+            Text("All records remain on this device. No GPS, accounts or tracking. The optional online privacy policy is the only web resource. Delete individual records from expedition details. A damaged notebook is kept and editing disabled.").font(.subheadline).foregroundStyle(Dusk.secondary)
             if store.blocked {Text("Storage is read-only.").foregroundStyle(Dusk.warning)}
+            VStack(alignment:.leading,spacing:10) {
+                Button { policy = .online } label: {
+                    HStack { Image(systemName:"hand.raised").font(.title2).foregroundStyle(Dusk.teal); Text("Privacy Policy").font(.headline); Spacer(); Image(systemName:"chevron.right").foregroundStyle(Dusk.teal) }.frame(minHeight:44).contentShape(Rectangle())
+                }.buttonStyle(.plain).accessibilityIdentifier("privacyPolicyLink")
+                Button { policy = .offline } label: { Text("Read offline").frame(minHeight:44,alignment:.leading).contentShape(Rectangle()) }.font(.subheadline).foregroundStyle(Dusk.teal).accessibilityIdentifier("privacyPolicyOffline")
+                Text("The online policy opens only when selected. The bundled copy needs no connection.").font(.caption).foregroundStyle(Dusk.secondary)
+            }.padding(16).background(Dusk.deck,in:RoundedRectangle(cornerRadius:12))
             Button("Replay welcome"){replay=true}.buttonStyle(SignalButton(filled:false))
-            Text("StormFeather · Offline field notebook · 1.0").font(.caption).foregroundStyle(Dusk.secondary)
+            Text("Storm Feather · Offline field notebook · 1.0").font(.caption).foregroundStyle(Dusk.secondary)
         }.toolbar(.hidden,for:.navigationBar)
+        .sheet(item:$policy){PrivacyPolicyScreen(startOnline:$0 == .online)}
         .confirmationDialog("Replay the welcome guide? Existing records are retained.",isPresented:$replay,titleVisibility:.visible){Button("Replay welcome"){welcomed=false};Button("Cancel",role:.cancel){}}
     }
 }

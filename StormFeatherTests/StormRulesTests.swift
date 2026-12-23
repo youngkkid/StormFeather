@@ -77,3 +77,18 @@ private struct FailingNotebook:NotebookFile {
         throw NSError(domain:NSCocoaErrorDomain,code:NSFileWriteOutOfSpaceError,userInfo:[NSLocalizedDescriptionKey:"Private storage path or localized system error"])
     }
 }
+
+// Privacy settings use a single fixed document and explicit known HTTPS links.
+extension StormRulesTests {
+    func testPrivacyPolicyRoutingAndBundle() throws {
+        XCTAssertTrue(PrivacyPolicyDocument.permitsOnline(PrivacyPolicyDocument.online))
+        XCTAssertFalse(PrivacyPolicyDocument.permitsOnline(URL(string:PrivacyPolicyDocument.online.absoluteString+"?tracking=1")))
+        XCTAssertFalse(PrivacyPolicyDocument.permitsOnline(URL(string:"https://example.com/")))
+        XCTAssertFalse(PrivacyPolicyDocument.permitsOnline(URL(string:PrivacyPolicyDocument.online.absoluteString.replacingOccurrences(of:"https:",with:"http:"))))
+        XCTAssertTrue(PrivacyPolicyDocument.permitsExplicitExternalLink(URL(string:"https://github.com/youngkkid/ios-app-privacy-policies/issues")!))
+        XCTAssertFalse(PrivacyPolicyDocument.permitsExplicitExternalLink(URL(string:"https://example.com/")!))
+        let file=try XCTUnwrap(PrivacyPolicyDocument.bundled)
+        let html=try String(contentsOf:file,encoding:.utf8)
+        XCTAssertTrue(html.contains("Storm Feather — Privacy Policy"))
+    }
+}

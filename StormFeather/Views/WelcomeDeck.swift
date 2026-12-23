@@ -8,7 +8,7 @@ struct LaunchBeacon: View {
             Dusk.base.ignoresSafeArea()
             VStack(spacing: 12) {
                 FlightSilhouette().frame(width: 150,height: 115).offset(y: ready ? 0 : 14).opacity(ready ? 1 : 0.1)
-                Text("StormFeather").font(.system(.largeTitle, design: .rounded, weight: .bold))
+                Text("Storm Feather").font(.system(.largeTitle, design: .rounded, weight: .bold))
                 SignalText(text: "Field station / offline")
             }.padding()
         }.onAppear { withAnimation(motion ? nil : .easeOut(duration: 0.65)) { ready = true } }

@@ -40,7 +40,7 @@ struct FieldDeck: View {
     @State private var problem: String?
     var body: some View {
         StationScroll {
-            StationHeading(label:"Field station  /  01",title:"StormFeather",subtitle:"Record what takes flight.")
+            StationHeading(label:"Field station  /  01",title:"Storm Feather",subtitle:"Record what takes flight.")
             VStack(alignment:.leading,spacing:14) {
                 HStack(alignment:.top) {
                     VStack(alignment:.leading,spacing:8) {

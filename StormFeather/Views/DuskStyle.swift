@@ -111,4 +111,4 @@ struct OutingLine: View {
         }.padding(.vertical, 9).accessibilityElement(children: .combine)
     }
 }
-#Preview { StationScroll { StationHeading(label: "Field station", title: "StormFeather"); FlightSilhouette().frame(height: 110); OutingLine(outing: Outing(locality: "Estuary", started: .now)) } }
+#Preview { StationScroll { StationHeading(label: "Field station", title: "Storm Feather"); FlightSilhouette().frame(height: 110); OutingLine(outing: Outing(locality: "Estuary", started: .now)) } }

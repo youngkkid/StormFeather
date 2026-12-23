@@ -1,7 +1,7 @@
 # StormFeather — product specification
 - Product/display: StormFeather · Bundle ID com.rainpetrel.stormfeather · English · iOS 18.0 minimum.
 - A private offline birdwatching expedition notebook. Users identify birds themselves, type locality and observed weather/wind; the app does not identify species, access GPS, predict weather, or imply causation.
-- Core flow: start field outing → add sightings with species/count/time/note → finish outing → revisit edit/history → compare counts by species and wind direction. No network, account, advertising, remote configs, permissions, or publication.
+- Core flow: start field outing → add sightings with species/count/time/note → finish outing → revisit edit/history → compare counts by species and wind direction. No account, advertising, remote configs, sensitive permissions, app-data network access, or publication. Only the optional user-selected online privacy policy uses the web; bundled offline reading is available.
 ## Navigation and screens
 | Screen | UI / actions | States |
 |---|---|---|

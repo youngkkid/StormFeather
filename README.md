@@ -1,4 +1,4 @@
-# StormFeather
+# Storm Feather
 StormFeather is an offline birdwatching field notebook. Start an outing with a typed locality and observed weather/wind, tally identified species and individuals, close or edit the outing, and review the actual counts in a descriptive directional wind compass. It never obtains GPS location, identifies species automatically, or predicts weather.
 
 ## Open and run
@@ -17,4 +17,6 @@ xcodebuild -project StormFeather.xcodeproj -scheme StormFeather -configuration R
 
 Debug includes an explicit sample outing button on first welcome. Release contains neither sample button nor sample population or isolated test mode. Tests use isolated debug storage; use a dedicated clean simulator for the Release onboarding smoke.
 
-The privacy manifest declares the UserDefaults reason; only simple welcome and 24-hour display settings use UserDefaults. No collected data, dependencies, network or requested permissions. App icon is an original AI-designed 1024×1024 vector composition rendered to an opaque PNG; editable generation direction in `ICON_PROMPT.md`.
+The privacy manifest declares the UserDefaults reason; only simple welcome and 24-hour display settings use UserDefaults. No collected app records, third-party dependencies, tracking or requested permissions. App icon is an original AI-designed 1024×1024 vector composition rendered to an opaque PNG; editable generation direction in `ICON_PROMPT.md`.
+
+Privacy Policy: [public policy](https://youngkkid.github.io/ios-app-privacy-policies/storm-feather/). Open **Privacy Policy** in Settings/Field kit to view it in an in-app WKWebView, or **Read offline** for the exact bundled HTML without an internet request. The online viewer falls back to the bundled copy if the page cannot load. Only explicitly selected policy links make network requests, and documented external links open in the default browser. Saved app records are not sent to the website.
